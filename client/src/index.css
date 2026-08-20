@@ -1,0 +1,452 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* betKebir: quiet monochrome surfaces with green reserved for money/actions. */
+  --background: 60 8% 96%;
+  --foreground: 0 0% 7%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 44%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 7%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 7%;
+  --border: 0 0% 90%;
+  --input: 0 0% 90%;
+  --primary: 0 0% 8%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 145 63% 42%;
+  --secondary-foreground: 0 0% 100%;
+  --accent: 0 0% 96%;
+  --accent-foreground: 0 0% 7%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 0 0% 7%;
+  --radius: 0.75rem;
+
+  /* Custom betting platform colors (monochrome redesign) */
+  --primary-blue: 0 0% 7%;            /* now black (primary actions) */
+  --primary-blue-dark: 0 0% 0%;
+  --secondary-green: 145 63% 42%;     /* selected/success green */
+  --secondary-green-dark: 145 63% 34%;
+  --dark-bg: 60 8% 96%;               /* #F6F6F4 */
+  --slate-bg: 0 0% 94%;
+  --slate-light: 0 0% 90%;
+  --pill-bg: 0 0% 8%;
+  --pill-active: 0 0% 16%;
+  --success-green: 145 63% 42%;       /* #27AE60-ish */
+  --danger-red: 0 84% 60%;            /* #EF4444 */
+  --warning-blue: 0 0% 7%;
+  --live-orange: 0 84% 60%;           /* live is always red */
+}
+
+
+
+/* Hamburger Menu Grid Layout */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 20px;
+  padding: 15px 10px;
+  justify-items: center;
+  align-items: center;
+}
+
+/* Menu Item Styling — monochrome */
+.menu-item {
+  background-color: hsl(var(--muted));
+  border-radius: 16px;
+  padding: 15px;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: hsl(var(--foreground));
+  border: 1px solid hsl(var(--border));
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.menu-item:hover {
+  transform: translateY(-2px);
+  background-color: hsl(var(--accent));
+}
+
+.menu-item.active {
+  background-color: #191919;
+  border-color: #191919;
+  color: #ffffff;
+}
+
+.menu-item.active:hover {
+  background-color: #292929;
+}
+
+/* Icon and Text Styling */
+.menu-item i {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.menu-item span {
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Section Title Styling */
+.section-title {
+  margin: 25px 0 10px;
+  font-weight: 600;
+  font-size: 16px;
+  color: hsl(var(--foreground));
+  padding-left: 15px;
+}
+
+/* Hamburger Menu Scroll Fix */
+.hamburger-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #d4d4d4 #f5f5f5;
+}
+
+.hamburger-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.hamburger-content::-webkit-scrollbar-track {
+  background: #f5f5f5;
+}
+
+.hamburger-content::-webkit-scrollbar-thumb {
+  background-color: #d4d4d4;
+}
+
+.hamburger-content::-webkit-scrollbar-thumb:hover {
+  background-color: #a3a3a3;
+}
+
+/* Slide In Animations - From Screen Edge */
+.slide-in-left {
+  animation: slideInFromLeft 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.slide-out-left {
+  animation: slideOutToLeft 0.3s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+}
+
+.slide-in-right {
+  animation: slideInFromRight 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.slide-out-right {
+  animation: slideOutToRight 0.3s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-100%);
+    visibility: visible;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+    visibility: visible;
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+    visibility: hidden;
+  }
+}
+
+/* Full-screen slide animations */
+.animate-slide-in-up {
+  animation: slideInFromBottom 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes slideInFromBottom {
+  0% {
+    transform: translateY(100%);
+    visibility: visible;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Slide Down Animation for Dropdowns */
+.animate-slide-down {
+  animation: slideDown 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes slideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading Spinner Animation */
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'DM Sans', ui-sans-serif, sans-serif;
+    background-color: hsl(var(--dark-bg));
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .bg-primary-blue {
+    background-color: hsl(var(--primary-blue));
+  }
+  
+  .bg-primary-blue-dark {
+    background-color: hsl(var(--primary-blue-dark));
+  }
+  
+  .bg-secondary-green {
+    background-color: hsl(var(--secondary-green));
+  }
+  
+  .bg-secondary-green-dark {
+    background-color: hsl(var(--secondary-green-dark));
+  }
+  
+  .bg-slate-custom {
+    background-color: hsl(var(--slate-bg));
+  }
+  
+  .bg-slate-light-custom {
+    background-color: hsl(var(--slate-light));
+  }
+  
+  .text-success {
+    color: hsl(var(--success-green));
+  }
+  
+  .bg-success {
+    background-color: hsl(var(--success-green));
+  }
+  
+  .text-danger {
+    color: hsl(var(--danger-red));
+  }
+  
+  .bg-danger {
+    background-color: hsl(var(--danger-red));
+  }
+  
+  .text-warning {
+    color: hsl(var(--warning-blue));
+  }
+  
+  .bg-warning {
+    background-color: hsl(var(--warning-blue));
+  }
+
+  /* Custom scrollbar styles for hamburger menu */
+  .hamburger-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+
+  .hamburger-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .hamburger-scroll::-webkit-scrollbar-track {
+    background: #f5f5f5;
+    border-radius: 3px;
+  }
+
+  .hamburger-scroll::-webkit-scrollbar-thumb {
+    background: #d4d4d4;
+    border-radius: 3px;
+    transition: background 0.2s ease;
+  }
+
+  .hamburger-scroll::-webkit-scrollbar-thumb:hover {
+    background: #a3a3a3;
+  }
+
+  /* Firefox scrollbar */
+  .hamburger-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #d4d4d4 #f5f5f5;
+  }
+
+  /* Odds button selection styles — green = selected */
+  .odd-btn.selected,
+  .odd.selected,
+  .odd.selected:hover {
+    background-color: hsl(var(--secondary-green)) !important;
+    border-color: hsl(var(--secondary-green)) !important;
+    color: #ffffff !important;
+  }
+
+  .odd {
+    border: 1px solid hsl(var(--border));
+    color: hsl(var(--foreground));
+    background-color: hsl(var(--muted));
+    transition: all 0.2s ease;
+  }
+
+  .odd:hover {
+    background-color: hsl(var(--accent));
+  }
+
+  /* Global button behavior (no color overrides — components own their colors) */
+  button, .btn {
+    transition: all 0.15s ease;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:active, .btn:active {
+    transform: scale(0.98);
+  }
+
+  /* Optimize mobile touch handling */
+  @media (pointer: coarse) {
+    button, .btn {
+      min-height: 44px;
+      transition: all 0.1s ease;
+    }
+
+    button:active, .btn:active {
+      transform: scale(0.95);
+    }
+  }
+  
+  .text-live {
+    color: hsl(var(--live-orange));
+  }
+  
+  .bg-live {
+    background-color: hsl(var(--live-orange));
+  }
+  
+  .animate-pulse-fast {
+    animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-slide-down {
+    animation: slide-down 0.3s ease-out;
+  }
+
+  /* Subtle "kickoff approaching" indicator under a match card's time.
+     A tiny bar drifting left→right and back — deliberately not a spinner. */
+  @keyframes kickoff-drift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(200%); }
+  }
+
+  .kickoff-indicator {
+    position: relative;
+    width: 34px;
+    height: 2px;
+    border-radius: 9999px;
+    overflow: hidden;
+    background: hsl(var(--border));
+  }
+
+  .kickoff-indicator::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 33%;
+    border-radius: 9999px;
+    background: hsl(var(--muted-foreground) / 0.55);
+    animation: kickoff-drift 2.4s ease-in-out infinite;
+  }
+
+  @media (max-width: 320px) {
+    .xs\:inline {
+      display: none !important;
+    }
+  }
+  
+  @media (min-width: 321px) {
+    .xs\:inline {
+      display: inline !important;
+    }
+  }
+}

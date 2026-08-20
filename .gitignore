@@ -1,0 +1,40 @@
+# Dependencies and generated output
+node_modules/
+dist/
+server/public/
+coverage/
+*.tsbuildinfo
+*.log
+*.tar.gz
+
+# Local operating-system/editor files
+.DS_Store
+.idea/
+.vscode/
+vite.config.ts.*
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+cookies.txt
+new_cookies.txt
+test_session.txt
+
+# Replit-only workspace state (not part of the deployable application)
+.agents/
+.cache/
+.config/
+.local/
+.upm/
+artifacts/
+attached_assets/
+.release/
+.replit
+replit.md
+generated-icon.png
+database-admin.md
