@@ -46,15 +46,23 @@ export class OddsApiService {
   private apiPaused = false; // API ENABLED FOR LIVE DATA
 
   constructor() {
-    this.apiKey = process.env.ODDS_API_KEY || '';
+    this.apiKey = process.env.ODDS_API_KEY?.trim() || '';
     if (!this.apiKey) {
-      throw new Error('ODDS_API_KEY environment variable is required');
+      this.apiPaused = true;
+      log('ODDS_API_KEY not set; legacy Odds API service disabled');
+      return;
     }
-    
+
     // Run cache cleanup every hour
     setInterval(() => {
       this.cleanupExpiredCache();
     }, 60 * 60 * 1000);
+  }
+
+  private assertConfigured(): void {
+    if (!this.apiKey) {
+      throw new Error('Odds API service is disabled because ODDS_API_KEY is not configured');
+    }
   }
 
   private async isCacheValid(key: string): Promise<boolean> {
@@ -120,6 +128,8 @@ export class OddsApiService {
   }
 
   async getSports(): Promise<Sport[]> {
+    this.assertConfigured();
+
     try {
       const response = await fetch(`${this.baseUrl}/sports/?apiKey=${this.apiKey}`);
       if (!response.ok) {
@@ -135,8 +145,9 @@ export class OddsApiService {
   }
 
   async getOdds(sportKey: string, regions = 'us', markets = 'h2h', oddsFormat = 'decimal'): Promise<Event[]> {
-    // Return empty array when API is paused to save credits
-    if (this.apiPaused) {
+    // Legacy provider is optional. Never issue a request with an empty key,
+    // and return no events rather than fabricating bettable data.
+    if (!this.apiKey || this.apiPaused) {
       log(`API paused - not fetching odds for ${sportKey} (saving API credits)`);
       return [];
     }
@@ -179,6 +190,8 @@ export class OddsApiService {
   }
 
   async getEventOdds(sportKey: string, eventId: string, regions = 'us', markets = 'h2h'): Promise<Event> {
+    this.assertConfigured();
+
     try {
       const url = `${this.baseUrl}/sports/${sportKey}/odds/?apiKey=${this.apiKey}&regions=${regions}&markets=${markets}&eventIds=${eventId}`;
       const response = await fetch(url);
@@ -768,6 +781,11 @@ export class OddsApiService {
 
   // Method to resume API calls when redesign is complete
   public resumeApiCalls() {
+    if (!this.apiKey) {
+      log('Cannot resume Odds API calls because ODDS_API_KEY is not configured');
+      return;
+    }
+
     this.apiPaused = false;
     log('Odds API calls resumed - credits will now be used');
   }
