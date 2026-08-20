@@ -51,6 +51,11 @@ pnpm test
 pnpm run build
 ```
 
+## Operations documentation
+
+- [Production migration record](docs/PRODUCTION_MIGRATION.md) — the complete August 2026 GitHub, Neon, and Railway migration, including every material failure and fix
+- [Sports data integration](docs/SPORTS_DATA.md) — SportMonks ingestion, live updates, failure handling, and current provider limits
+
 ## Railway + Neon production setup
 
 ### 1. Create production services
@@ -124,6 +129,7 @@ The production repository should contain the application source and maintenance 
 - `server/`
 - `shared/`
 - required `scripts/` and `tests/`
+- operational documentation in `docs/`
 - package manifests and TypeScript/Vite/Tailwind/PostCSS/Drizzle configuration
 - `.env.example`, `.gitignore`, and this README
 
