@@ -13,7 +13,7 @@ Mobile-first sportsbook built with React, TypeScript, Express, Drizzle ORM, and 
 1. Install exact dependencies:
 
    ```bash
-   npm ci
+   pnpm install --frozen-lockfile
    ```
 
 2. Copy the environment template:
@@ -27,7 +27,7 @@ Mobile-first sportsbook built with React, TypeScript, Express, Drizzle ORM, and 
 4. Initialize a brand-new empty database:
 
    ```bash
-   npm run db:init
+   pnpm run db:init
    ```
 
    This command is intentionally conservative:
@@ -38,7 +38,7 @@ Mobile-first sportsbook built with React, TypeScript, Express, Drizzle ORM, and 
 5. Start development:
 
    ```bash
-   npm run dev
+   pnpm run dev
    ```
 
 The app is available on port `5000` unless `PORT` is set.
@@ -46,9 +46,9 @@ The app is available on port `5000` unless `PORT` is set.
 ## Validation
 
 ```bash
-npm run check
-npm test
-npm run build
+pnpm run check
+pnpm test
+pnpm run build
 ```
 
 ## Railway + Neon production setup
@@ -65,11 +65,13 @@ These settings are versioned in `railway.json`:
 
 ```text
 Builder: Railpack
-Build command: npm ci --include=dev && npm run build
-Pre-deploy command: npm run db:init
-Start command: npm run start
+Build command: auto-detected by Railpack
+Pre-deploy command: pnpm run db:init
+Start command: node dist/index.js
 Health check path: /api/health
 ```
+
+Railpack reads `packageManager` and `pnpm-lock.yaml`, installs with the pinned pnpm version and frozen lockfile, then runs `pnpm run build`. Do not add an npm build override or an npm lockfile.
 
 The pre-deploy command initializes the first empty Neon database and becomes a safe no-op after initialization.
 
@@ -110,7 +112,7 @@ Optional provider variables are listed in `.env.example`. Leave MoMo variables u
 
 ## Updating production
 
-Push reviewed changes to the default GitHub branch. Railway builds and deploys that commit automatically. Keep schema changes additive and include their idempotent production migration in `server/migrations.ts`.
+Run `pnpm install --frozen-lockfile`, `pnpm run check`, `pnpm test`, and `pnpm run build`, then push reviewed changes to the default GitHub branch. Railway builds and deploys that commit automatically. Keep schema changes additive and include their idempotent production migration in `server/migrations.ts`.
 
 If a deployment fails, use Railway's deployment history to roll back to the previous successful commit. Rotate any exposed credential immediately in its provider and update the Railway variable.
 
